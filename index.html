@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>Dagens gamle ord</title>
+<meta name="claude:search" content="Et nyt gammelt eller sjældent dansk ord hver dag med definition, eksempler og link til Den Danske Ordbog. Man kan bladre frem og tilbage mellem dagene. Siden ligner et gammelt pergament med klassisk bogskrift. Også kaldet dagens ord eller word of the day.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ecdcb6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:Garamond;src:url(fonts/eb-garamond-400-normal.woff2);font-weight:400}
+@font-face{font-family:Garamond;src:url(fonts/eb-garamond-400-italic.woff2);font-weight:400;font-style:italic}
+@font-face{font-family:Garamond;src:url(fonts/eb-garamond-600-normal.woff2);font-weight:600}
+:root{--paper:#ecdcb6;--ink:#2e2013;--red:#7d2318;--line:#8a6a3c;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{min-height:100%;background:var(--paper)}
+body{margin:0;min-height:100vh;min-height:100dvh;padding:clamp(10px,2.5vw,28px);display:flex;color:var(--ink);font:20px/1.45 Garamond,Georgia,"Noto Serif",serif}
+/* Pergamentet: fibre og skjolder, mørkere mod kanterne */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(120,76,24,.34) 100%),
+  radial-gradient(circle at 12% 82%,rgba(140,90,30,.16),transparent 28%),
+  radial-gradient(circle at 86% 14%,rgba(140,90,30,.14),transparent 24%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000'%3E%3Cfilter id='a' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .011' numOctaves='5' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .48 0 0 0 0 .3 0 0 0 0 .1 .5 0 0 0 -.17'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .08 .5 0 0 0 -.17'/%3E%3C/filter%3E%3Crect width='1000' height='1000' filter='url(%23a)'/%3E%3Crect width='1000' height='1000' filter='url(%23b)'/%3E%3C/svg%3E"),
+  var(--paper)}
+main{flex:1;max-width:860px;margin:0 auto;align-self:stretch;padding:clamp(18px,4vw,40px) clamp(18px,6vw,64px);display:flex;flex-direction:column;border:3px double var(--line);text-align:center}
+#dato{font-style:italic}
+article{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 0}
+h1{font-weight:600;line-height:1.1;margin:0;white-space:nowrap;font-size:40px}
+#klasse{font-style:italic;color:var(--red);margin:4px 0 0}
+.pynt{width:180px;height:16px;margin:18px 0 22px;color:var(--red)}
+ol{margin:0;padding:0;list-style:none;font-size:clamp(23px,3.6vw,29px);line-height:1.32;max-width:30em}
+ol.flere{list-style:decimal;padding-left:1.3em;text-align:left}
+ol.flere ::marker{color:var(--red)}
+li+li{margin-top:10px}
+dl{margin:18px 0 0;max-width:34em}dl:empty{display:none}
+dt{font-style:italic;font-size:17px;color:var(--red);margin-top:10px}dd{margin:0}
+blockquote{margin:16px 0 0;font-style:italic;max-width:34em}
+#links{margin:24px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;font-size:18px}
+a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:4px;padding:10px 0;display:inline-block}
+nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+nav :first-child{justify-self:start}nav :last-child{justify-self:end}
+button{font:inherit;color:inherit;background:none;border:0;min-height:44px;padding:6px 4px;cursor:pointer;white-space:nowrap}
+button:hover{color:var(--red)}
+#idag{font-style:italic;color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+details{font-size:16px;margin-top:4px}summary{cursor:pointer;padding:10px 0}
+details p{margin:0 auto;max-width:40em}
+details a{padding:0;display:inline}
+#idag[hidden]{display:block;visibility:hidden}
+@media(max-width:420px){nav{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+  <time id="dato"></time>
+  <article aria-live="polite">
+    <h1 id="ord"></h1>
+    <p id="klasse"></p>
+    <svg class="pynt" viewBox="0 0 180 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 8h66M114 8h66"/><path fill="currentColor" d="M90 1l7 7-7 7-7-7zM74 5l3 3-3 3-3-3zM106 5l3 3-3 3-3-3z"/></svg>
+    <ol id="def"></ol>
+    <dl id="mere"></dl>
+    <div id="eks"></div>
+    <p id="links"><a id="ddo" target="_blank" rel="noopener"></a><a id="ods" target="_blank" rel="noopener">Slå op i Ordbog over det danske Sprog</a></p>
+  </article>
+  <nav><button id="forrige">‹ Forrige dag</button><button id="idag" hidden>I dag</button><button id="naeste">Næste dag ›</button></nav>
+  <details>
+    <summary>Om ordene</summary>
+    <p>Definitioner og eksempler er gengivet ordret fra <a href="https://wordnet.dk/dannet" target="_blank" rel="noopener">DanNet</a> © Det Danske Sprog- og Litteraturselskab og Center for Sprogteknologi, Københavns Universitet, under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da" target="_blank" rel="noopener">CC BY-SA 4.0</a>. DanNet bygger på Den Danske Ordbog. Slutter en definition med “…”, har udgiveren forkortet den i DanNet. Den fulde tekst står i ordbogen. Tekst mærket Wiktionary er fra <a href="https://da.wiktionary.org" target="_blank" rel="noopener">dansk Wiktionary</a>, også under CC BY-SA 4.0. Et ord kan have flere betydninger end dem, der vises her.</p>
+  </details>
+</main>
+<script src="words.js"></script>
+<script src="pick.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  let today = dayNumber(new Date()), day = today;
+
+  function fit() {
+    const h = $('ord');
+    h.style.fontSize = '100px';
+    const r = document.createRange(); r.selectNodeContents(h);
+    const w = r.getBoundingClientRect().width;
+    h.style.fontSize = Math.max(20, Math.min(104, 98 * h.parentElement.clientWidth / w)) + 'px';
+  }
+  function show() {
+    const o = ORD[wordIndex(day, ORD.length)];
+    const d = new Date(2026, 11, 27 + day);
+    $('dato').textContent = d.toLocaleDateString('da-DK', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    $('ord').textContent = o.ord;
+    $('klasse').textContent = o.klasse;
+    $('def').className = o.def.length > 1 ? 'flere' : '';
+    $('def').replaceChildren(...o.def.map(t => Object.assign(document.createElement('li'), { textContent: t })));
+    const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+    const mere = [['Wiktionary', o.wikt?.join(' · ')]];
+    $('mere').replaceChildren(...mere.filter(m => m[1]).flatMap(([navn, tekst]) => [el('dt', navn), el('dd', tekst)]));
+    $('eks').replaceChildren(...(o.eks || []).map(t => el('blockquote', '»' + t + '«')));
+    $('ddo').href = o.ddo;
+    $('ddo').textContent = o.def.some(t => t.endsWith('…')) ? 'Læs hele definitionen i Den Danske Ordbog' : 'Se ordet i Den Danske Ordbog';
+    $('ods').href = 'https://gammel.ordnet.dk/ods/ordbog?query=' + encodeURIComponent(o.ord);
+    $('idag').hidden = day === today;
+    fit();
+  }
+  const go = n => { day = n; show(); };
+  // Skift ord ved midnat, eller når appen åbnes igen på en ny dag
+  function refresh() {
+    const now = dayNumber(new Date());
+    if (now !== today) { today = now; go(now); }
+  }
+  $('forrige').onclick = () => go(day - 1);
+  $('naeste').onclick = () => go(day + 1);
+  $('idag').onclick = () => go(today);
+  addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(day - 1); if (e.key === 'ArrowRight') go(day + 1); });
+  addEventListener('resize', fit);
+  document.addEventListener('visibilitychange', refresh);
+  setInterval(refresh, 30000);
+  show();
+  document.fonts.load("600 40px Garamond").then(fit, () => {});
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
