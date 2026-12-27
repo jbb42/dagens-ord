@@ -1,0 +1,9 @@
+*.apk
+*.jks
+*.keystore
+.DS_Store
+.gradle/
+.toolchain
+.toolchain-path
+build/
+local.properties
