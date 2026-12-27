@@ -79,7 +79,7 @@ dialog a{padding:0;display:inline}
   <nav><button id="forrige">‹ Forrige dag</button><button id="idag" hidden>I dag</button><button id="naeste">Næste dag ›</button></nav>
   <button id="om">Om ordene</button>
 </main>
-<dialog id="omboks" autofocus aria-labelledby="omtitel">
+<dialog id="omboks" tabindex="-1" aria-labelledby="omtitel">
   <h2 id="omtitel">Om ordene</h2>
   <p>Definitioner og eksempler er gengivet ordret fra <a href="https://wordnet.dk/dannet" target="_blank" rel="noopener">DanNet</a> © Det Danske Sprog- og Litteraturselskab og Center for Sprogteknologi, Københavns Universitet, under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da" target="_blank" rel="noopener">CC BY-SA 4.0</a>. DanNet bygger på Den Danske Ordbog. Slutter en definition med “…”, har udgiveren forkortet den i DanNet. Den fulde tekst står i ordbogen. Tekst mærket Wiktionary er fra <a href="https://da.wiktionary.org" target="_blank" rel="noopener">dansk Wiktionary</a>, også under CC BY-SA 4.0. Et ord kan have flere betydninger end dem, der vises her.</p>
   <form method="dialog"><button>Luk</button></form>
@@ -136,7 +136,7 @@ dialog a{padding:0;display:inline}
   $('naeste').onclick = () => go(day + 1);
   $('idag').onclick = () => go(today);
   addEventListener('keydown', e => { if ($('omboks').open) return; if (e.key === 'ArrowLeft') go(day - 1); if (e.key === 'ArrowRight') go(day + 1); });
-  $('om').onclick = () => $('omboks').showModal();
+  $('om').onclick = () => { $('omboks').showModal(); $('omboks').focus(); };
   $('omboks').onclick = e => { if (e.target === $('omboks')) $('omboks').close(); };
   // Safari på iPhone ser bort fra user-scalable=no
   addEventListener('gesturestart', e => e.preventDefault());
