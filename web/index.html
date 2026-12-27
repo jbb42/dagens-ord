@@ -26,8 +26,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:
   radial-gradient(circle at 86% 14%,rgba(140,90,30,.14),transparent 24%),
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000'%3E%3Cfilter id='a' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .011' numOctaves='5' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .48 0 0 0 0 .3 0 0 0 0 .1 .5 0 0 0 -.17'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .08 .5 0 0 0 -.17'/%3E%3C/filter%3E%3Crect width='1000' height='1000' filter='url(%23a)'/%3E%3Crect width='1000' height='1000' filter='url(%23b)'/%3E%3C/svg%3E"),
   var(--paper)}
-main{flex:1;max-width:860px;margin:0 auto;align-self:stretch;padding:min(clamp(14px,4vw,40px),3vh) clamp(18px,6vw,64px) min(clamp(4px,2vw,20px),1vh);display:flex;flex-direction:column;border:3px double var(--line);text-align:center}
-#dato{font-style:italic}
+main{position:relative;flex:1;max-width:860px;margin:0 auto;align-self:stretch;padding:min(clamp(14px,4vw,40px),3vh) clamp(18px,6vw,64px) min(clamp(4px,2vw,20px),1vh);display:flex;flex-direction:column;border:3px double var(--line);text-align:center}
+#dato{font-style:italic;padding:0 26px}
 /* --s sættes af fit(), så teksten altid kan være der */
 article{flex:1;min-height:0;overflow:hidden auto;display:flex;flex-direction:column;align-items:center;font-size:calc(20px*var(--s,1))}
 article>:first-child{margin-top:auto}article>:last-child{margin-bottom:auto}
@@ -50,23 +50,26 @@ button{font:inherit;color:inherit;background:none;border:0;min-height:44px;paddi
 button:hover{color:var(--red)}
 #idag{font-style:italic;color:var(--red)}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
-#om{align-self:center;font-size:16px;min-height:40px;padding:4px 16px}
+#om{position:absolute;top:4px;right:4px;width:44px;height:44px;padding:0;display:grid;place-items:center;color:#6b4f28}
+#om span{width:24px;height:24px;border:1px solid;border-radius:50%;font-size:17px;line-height:22px}
 dialog{max-width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;padding:22px 24px 10px;border:3px double var(--line);background:var(--paper);color:var(--ink);font-size:17px;text-align:center}
 dialog:focus-visible{outline:0}
 dialog::backdrop{background:rgba(46,32,19,.5)}
 dialog h2{margin:0 0 8px;font-size:24px;font-weight:600}dialog p{margin:0;text-align:left}
 dialog a{padding:0;display:inline}
 @media(max-height:620px){body{line-height:1.3}#links a{padding:6px 0}#links{margin-top:.4em}.pynt{margin:.4em 0 .5em}}
-@media(max-height:480px){main{position:relative}.pynt{display:none}nav button{min-height:36px;padding-block:0}#om{position:absolute;top:0;right:12px;min-height:36px}#def{margin-top:.3em}blockquote,dl{margin-top:.3em}}
+@media(max-height:480px){.pynt{display:none}nav button{min-height:36px;padding-block:0}#def{margin-top:.3em}blockquote,dl{margin-top:.3em}}
 /* Sidste udvej på meget små skærme: eksemplerne viger for definitionen */
 .kort #eks{display:none}
 #idag[hidden]{display:block;visibility:hidden}
 @media(max-width:420px){nav{font-size:18px}}
+@media(max-width:380px){#dato{font-size:min(18px,5vw);line-height:29px;white-space:nowrap}}
 </style>
 </head>
 <body>
 <main>
   <time id="dato"></time>
+  <button id="om" aria-label="Om ordene" title="Om ordene"><span aria-hidden="true">?</span></button>
   <article aria-live="polite">
     <h1 id="ord"></h1>
     <p id="klasse"></p>
@@ -77,7 +80,6 @@ dialog a{padding:0;display:inline}
     <p id="links"><a id="ddo" target="_blank" rel="noopener"></a><a id="ods" target="_blank" rel="noopener">Slå op i Ordbog over det danske Sprog</a></p>
   </article>
   <nav><button id="forrige">‹ Forrige dag</button><button id="idag" hidden>I dag</button><button id="naeste">Næste dag ›</button></nav>
-  <button id="om">Om ordene</button>
 </main>
 <dialog id="omboks" tabindex="-1" aria-labelledby="omtitel">
   <h2 id="omtitel">Om ordene</h2>
