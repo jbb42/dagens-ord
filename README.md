@@ -1,4 +1,4 @@
-# Dagens gamle ord
+# Dagens ord
 
 Et gammelt eller usædvanligt dansk ord hver dag.
 
