@@ -1,4 +1,9 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:strokeColor="#2e2013" android:strokeWidth="8" android:pathData="M35,54a19,19 0 1,0 38,0a19,19 0 1,0 -38,0" />
-    <path android:strokeColor="#7d2318" android:strokeWidth="8" android:strokeLineCap="round" android:pathData="M36,74L72,34" />
+    <!-- Samme tegning som web/icon.svg, skaleret til de synlige 72 af 108 dp -->
+    <group android:translateX="18" android:translateY="18" android:scaleX="0.140625" android:scaleY="0.140625">
+        <path android:pathData="M144,262a112,124 0 1,0 224,0a112,124 0 1,0 -224,0" android:strokeColor="#2e2013" android:strokeWidth="46"/>
+        <path android:pathData="M112,418L124,380C146,350 172,320 200,290C222,214 290,142 398,112C392,214 330,284 230,310C200,336 172,364 146,394Z" android:strokeColor="#ecdcb6" android:strokeWidth="38" android:strokeLineJoin="round"/>
+        <path android:pathData="M112,418L124,380C146,350 172,320 200,290C222,214 290,142 398,112C392,214 330,284 230,310C200,336 172,364 146,394Z" android:fillColor="#7d2318"/>
+        <path android:pathData="M196,318C258,250 312,196 362,150M296,290L284,252M340,246L331,210" android:strokeColor="#ecdcb6" android:strokeWidth="8" android:strokeLineCap="round"/>
+    </group>
 </vector>

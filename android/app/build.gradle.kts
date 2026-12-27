@@ -7,8 +7,8 @@ android {
         applicationId = "dk.dagensord"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "1.4"
+        versionCode = 6
+        versionName = "1.5"
     }
     // Appen viser de samme filer som webappen
     sourceSets["main"].assets.srcDir("../../web")
